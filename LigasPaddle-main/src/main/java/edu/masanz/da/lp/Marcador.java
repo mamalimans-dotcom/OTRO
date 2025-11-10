@@ -40,7 +40,6 @@ public class Marcador {
      */
     public int getV1() {
         // TODO 63: devuelve el valor del primer equipo.
-        int v1 = getV1();
         return v1;
     }
 
@@ -50,7 +49,7 @@ public class Marcador {
      */
     public void setV1(int v1) {
         // TODO 64: establece el valor del primer equipo.
-         setV1(v1);
+         this.v1 = v1;
 
     }
 
@@ -60,7 +59,7 @@ public class Marcador {
      */
     public int getV2() {
         // TODO 65: devuelve el valor del segundo equipo.
-        return getV2();
+        return v2;
     }
 
     /**
@@ -69,7 +68,7 @@ public class Marcador {
      */
     public void setV2(int v2) {
         // TODO 66: establece el valor del segundo equipo.
-        setV2(v2);
+        this.v2 = v2;
     }
 
     // endregion
@@ -81,7 +80,8 @@ public class Marcador {
      */
     public void setV1V2(int v1, int v2) {
         // TODO 67: establece ambos valores del marcador.
-        setV1V2(v1, v2);
+        this.v1 = v1;
+        this.v2 = v2;
 
     }
 
@@ -91,9 +91,13 @@ public class Marcador {
      */
     public int getGanador() {
         // TODO 68: devuelve el número del equipo ganador.
-        
-
-        return getGanador();
+        if(v1 > v2) {
+            return 1;
+        } else if (v2 > v1){
+            return 2;
+        }else {
+            return 0;
+        }
     }
 
     /**
@@ -103,7 +107,7 @@ public class Marcador {
     @Override
     public String toString() {
         // TODO 69: devuelve una representación textual del marcador.
-        return "0-0";
+        return v1 + "-" + v2;
     }
 
 }

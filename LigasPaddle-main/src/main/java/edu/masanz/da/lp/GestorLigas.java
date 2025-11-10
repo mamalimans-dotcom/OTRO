@@ -26,21 +26,20 @@ public class GestorLigas {
         Liga nuevaLiga = new Liga(nombreLiga, equipo1, equipo2, equipo3, equipo4);
         switch (numLiga) {
             case 1:
-                this.liga1 = nuevaLiga;
+                liga1 = nuevaLiga;
                 break;
             case 2:
-                this.liga2 = nuevaLiga;
+                liga2 = nuevaLiga;
                 break;
             case 3:
-                this.liga3 = nuevaLiga;
+                liga3 = nuevaLiga;
                 break;
             case 4:
-                this.liga4 = nuevaLiga;
+                liga4 = nuevaLiga;
+                break;
             default:
-                System.out.println("No existe la liga con ese nombre");
+                break;
         }
-
-
     }
 
     /**
@@ -50,17 +49,18 @@ public class GestorLigas {
      */
     public Liga getLiga(int numLiga) {
         // TODO 22: devuelve la liga correspondiente al número proporcionado.
-        if (numLiga == 1) {
-            return liga1;
-        } else if (numLiga == 2) {
-            return liga2;
-        } else if (numLiga == 3) {
-            return liga3;
-        }else if(numLiga == 4){
-            return liga4;
+        switch (numLiga) {
+            case 1:
+                return liga1;
+            case 2:
+                return liga2;
+            case 3:
+                return liga3;
+            case 4:
+                return liga4;
+            default:
+                return null;
         }
-
-        return null;
     }
 
     /**
@@ -70,17 +70,7 @@ public class GestorLigas {
      */
     public String getNombreLiga(int numLiga) {
         // TODO 23: devuelve el nombre de la liga correspondiente al número proporcionado.
-       if(numLiga == 1){
-           return liga1.getNombreLiga();
-       }else if(numLiga == 2){
-           return liga2.getNombreLiga();
-       }else if(numLiga == 3){
-           return liga3.getNombreLiga();
-       }else if(numLiga == 4){
-           return liga4.getNombreLiga();
-       }
-
-        return null;
+        return getLiga(numLiga).getNombreLiga();
     }
 
     /**
@@ -91,16 +81,8 @@ public class GestorLigas {
      */
     public String getEquipo(int numLiga, int numEquipo) {
         // TODO 24: devuelve el nombre del equipo correspondiente al número de liga y número de equipo proporcionados.
-        if(numLiga == 1){
-            return liga1.getEquipo(numEquipo);
-        }else if(numLiga == 2){
-            return liga2.getEquipo(numEquipo);
-        }else if(numLiga == 3){
-            return liga3.getEquipo(numEquipo);
-        }else if(numLiga == 4){
-            return liga4.getEquipo(numEquipo);
-        }
-        return null;
+        Liga liga = getLiga(numLiga);
+        return liga.getEquipo(numEquipo);
     }
 
     /**
@@ -114,10 +96,7 @@ public class GestorLigas {
      */
     public void setMarcadorPartido(int numLiga, int numEquipo1, int numEquipo2, int numMarcador, int v1, int v2) {
         // TODO 25: establece el marcador de un partido entre dos equipos en una liga específica.
-        Liga liga = getLiga(numLiga);
-        if(liga != null){
-            liga.setMarcadorPartido(numEquipo1, numEquipo2, numMarcador, v1, v2);
-        }
+        getLiga(numLiga).setMarcadorPartido(numEquipo1, numEquipo2, numMarcador, v1, v2);
     }
 
     /**
@@ -128,19 +107,9 @@ public class GestorLigas {
         // TODO 26: devuelve una lista formateada de las ligas disponibles.
         // Ej. 1. A       2. B       3. C       4. D
         String s = "";
-        if(liga1 != null){
-            s +="1. s%\t "+ liga1.getNombreLiga();
+        for (int i = 1; i <= 4; i++) {
+            s += String.format("%d. %-8s", i, getLiga(i).getNombreLiga());
         }
-        if(liga2 != null){
-            s +="2. s%\t"+ liga2.getNombreLiga();
-        }
-        if(liga3 != null){
-            s +="3. s%\t"+ liga3.getNombreLiga();
-        }
-        if(liga4 != null){
-            s +="3. s%\t"+ liga4.getNombreLiga();
-        }
-
         return s;
     }
 
@@ -152,16 +121,10 @@ public class GestorLigas {
     public String getListaEquipos(int numLiga) {
         // TODO 27: devuelve una lista formateada de los equipos de una liga específica.
         // EJ. 1. A1      2. A2      3. A3      4. A4
-
-        Liga liga = getLiga(numLiga);
         String s = "";
-        if(liga != null) {
-            s += "1. s%\t" + liga.getEquipo(1);
-            s += "2. s%\t" + liga.getEquipo(2);
-            s += "3. s%\t" + liga.getEquipo(3);
-            s += "4. s%\t" + liga.getEquipo(4);
+        for (int i = 1; i <= 4; i++) {
+            s += String.format("%d. %-8s", i, getLiga(numLiga).getEquipo(i));
         }
-
         return s;
     }
 
@@ -177,26 +140,14 @@ public class GestorLigas {
         //        3. C        C3
         //        4. D        D1
         //
-
         String txt = "";
-
         for (int i = 1; i <= 4; i++) {
-                System.out.printf(i+"%8s\t%s\n",getLiga(i)+"\t"+getLiga(i).getEquipoCampeon());
+            Liga liga = getLiga(i);
+            txt += String.format("%4d. %-8s %-8s\n", i, liga.getNombreLiga(), liga.getEquipoCampeon());
         }
-
         return txt;
-
-      /*
-        if(liga1 != null){
-            txt +="1. s%\ts%\n"+ liga1.getEquipoCampeon();
-        }
-        if(liga2 != null){
-            txt +="2. s%\ts%\n"+ liga2.getEquipoCampeon();
-        }
-*/
-
-
     }
+
 
     /**
      * Devuelve la tabla de resultados de una liga específica.
@@ -224,19 +175,19 @@ public class GestorLigas {
         // |     |     |     | XXX |
         // -------------------------
         //
-
-
-
-
-
-
-
-
-
-
-
-
-        return "X";
+        Liga liga = getLiga(numLiga);
+        String txt = "-".repeat(4*6+1) + "\n";
+        for (int i = 1; i <= 4; i++) {
+            for (int k = 1; k <= 3; k++) {
+                txt += "|";
+                for (int j = 1; j <= 4; j++) {
+                    txt += " " + liga.getMarcadorPartido(k, i, j) + " |";
+                }
+                txt += "\n";
+            }
+            txt += "-".repeat(4*6+1) + "\n";
+        }
+        return txt;
     }
 
 }

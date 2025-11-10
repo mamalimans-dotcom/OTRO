@@ -20,11 +20,11 @@ public class Partido {
      */
     public Partido() {
         // TODO 51: Instancia todos los atributos. Da a equipo1 el valor "E1" y a equipo2 el valor "E2".
-
-
-
-
-
+        equipo1 = "E1";
+        equipo2 = "E2";
+        this.marcador1 = new Marcador();
+        this.marcador2 = new Marcador();
+        this.marcador3 = new Marcador();
     }
 
     /**
@@ -34,11 +34,11 @@ public class Partido {
      */
     public Partido(String equipo1, String equipo2) {
         // TODO 52: Instancia todos los atributos adecuadamente.
-
-
-
-
-
+        this.equipo1 = equipo1;
+        this.equipo2 = equipo2;
+        this.marcador1 = new Marcador();
+        this.marcador2 = new Marcador();
+        this.marcador3 = new Marcador();
     }
 
     /**
@@ -48,13 +48,13 @@ public class Partido {
      */
     public String getEquipo(int i) {
         // TODO 53: Devuelve el nombre del equipo i-ésimo o cadena vacía (utiliza if-else-if-else)
-
-
-
-
-
-
-        return "";
+        if (i == 1) {
+            return equipo1;
+        } else if (i == 2) {
+            return equipo2;
+        } else {
+            return "";
+        }
     }
 
     /**
@@ -64,12 +64,12 @@ public class Partido {
      */
     public Marcador getMarcador(int i) {
         // TODO 54: Devuelve el marcador i-ésimo o null (utiliza switch)
-
-
-
-
-
-        return null;
+        switch (i) {
+            case 1: return marcador1;
+            case 2: return marcador2;
+            case 3: return marcador3;
+            default: return null;
+        }
     }
 
     /**
@@ -79,25 +79,24 @@ public class Partido {
     public int getGanador() {
         // TODO 55: Devuelve el número del equipo ganador en base a los marcadores
         // Utiliza getMarcador y getGanador de la clase Marcador
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        return 0;
+        int juegosEquipo1 = 0;
+        int juegosEquipo2 = 0;
+        for (int i = 1; i <= 3; i++) {
+            Marcador marcador = getMarcador(i);
+            if (marcador.getGanador() == 1) {
+                juegosEquipo1++;
+            }
+            if (marcador.getGanador() == 2) {
+                juegosEquipo2++;
+            }
+        }
+        if (juegosEquipo1 > juegosEquipo2) {
+            return 1;
+        } else if (juegosEquipo2 > juegosEquipo1) {
+            return 2;
+        } else {
+            return 0;
+        }
     }
 
     /**
@@ -108,7 +107,7 @@ public class Partido {
      */
     public void setMarcadorPartido(int numMarcador, int v1, int v2) {
         // TODO 56: Fija los valores del marcador indicado
-
+        getMarcador(numMarcador).setV1V2(v1,v2);
     }
 
     /**
@@ -120,12 +119,13 @@ public class Partido {
     public String getTextoMarcador(int numMarcador) {
         // TODO 57: Devuelve la representación textual del marcador
         // Si el resultado era 0-0 sebe devolver una cadena vacía de tres espacios: "   "
-
-
-
-
-
-        return "   ";
+        Marcador marcador = getMarcador(numMarcador);
+        if (marcador.getV1() != 0 || marcador.getV2() != 0) {
+            return marcador.toString();
+        }else {
+            return " ".repeat(3);
+        }
     }
 
 }
+
